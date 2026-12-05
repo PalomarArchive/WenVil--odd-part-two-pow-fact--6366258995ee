@@ -2,20 +2,20 @@
 
 [![CI](https://github.com/WenVil/odd-part-two-pow-fact/actions/workflows/ci.yml/badge.svg)](https://github.com/WenVil/odd-part-two-pow-fact/actions/workflows/ci.yml)
 
-Lean 4 (`leanprover/lean4:v4.36.0`) formalization of Donald M. Davis, *"Some 2-adic Integers Related to the Odd Part of $2^e!$,"* *Journal of Integer Sequences*, Vol. 29 (2026), Article 26.3.1 ([preprint arXiv:2510.22078](https://arxiv.org/abs/2510.22078)), proving both 2-adic and modular congruence conjectures originating in [OEIS A359349](https://oeis.org/A359349) along with their supporting structure theorems.
+Lean 4 (`leanprover/lean4:v4.36.0`) formalization of Donald M. Davis, *"Some 2-adic Integers Related to the Odd Part of 2^e!,"* *Journal of Integer Sequences*, Vol. 29 (2026), Article 26.3.1 ([preprint arXiv:2510.22078](https://arxiv.org/abs/2510.22078)), proving both 2-adic and modular congruence conjectures originating in [OEIS A359349](https://oeis.org/A359349) along with their supporting structure theorems.
 
 Built following the [Palomar Registry](https://palomar-registry.org/) Challenge/Solution specification (`module` headers, `comparator.json`, and `formalization.yaml` v0.4).
 
 ## Mathematical Overview and Statement Alignment
 
-Let $\operatorname{od}(n) = n / 2^{\nu_2(n)}$ (`oddPart n`), $\operatorname{odpr}(\ell, m) = \prod_{\ell \le j \le m,\, j \text{ odd}} j$ (`oddProd l m`), $h(m) = \operatorname{odpr}(2^{m-1}+1, 2^m - 1)$ (`blockOddProd m`), $(2^e - 1)!! = \operatorname{odpr}(1, 2^e - 1)$ (`oddDoubleFact e`), and $S_e = \{1 \le j < 2^e \mid j \text{ odd}\}$ (`oddResidues e`).
+Let $\mathrm{od}(n) = n / 2^{\nu_2(n)}$ (`oddPart n`), $\mathrm{odpr}(\ell, m) = \prod_{\ell \le j \le m,\, j \text{ odd}} j$ (`oddProd l m`), $h(m) = \mathrm{odpr}(2^{m-1}+1, 2^m - 1)$ (`blockOddProd m`), $(2^e - 1)!! = \mathrm{odpr}(1, 2^e - 1)$ (`oddDoubleFact e`), and $S_e = \lbrace 1 \le j < 2^e \mid j \text{ odd}\rbrace$ (`oddResidues e`).
 
 | Paper Result (JIS Vol. 29, `davis9.pdf`) | Comparator Target (`Challenge.lean` / `Solution.lean`) | Module | Summary |
 | --- | --- | --- | --- |
-| **Theorem 1** (OEIS A359349, conj. 1) | `OddPartTwoPowFact.thm1_unstable_stable` | `OddPartTwoPowFact.Section2` | Exists $K \in \mathbb{Z}_2$ such that $\operatorname{uns}(e, d) + K \equiv \operatorname{stab}(e+1, d) \pmod{2^d}$ for all $d < e$. |
-| **Proposition 3** | `OddPartTwoPowFact.prop3_oddPart_factorial_pow_two` | `OddPartTwoPowFact.Basic` | For $e \ge 1$, $\operatorname{od}(2^e!) = \prod_{m=2}^{e} h(m)^{e + 1 - m}$. |
-| **Theorem 4** (OEIS A359349, conj. 2) | `OddPartTwoPowFact.thm4_blockOddProd_mod_pow_two` | `OddPartTwoPowFact.Theorem4` | For $4 \le m$ and $m - 1 \le B \le 3m - 7$ with $d = (B + 4 - m)/2$, $h(m) \equiv \operatorname{odpr}(2^{m-1}+1, 2^{m-1}+2^d-1)^{2^{m-1-d}} \pmod{2^B}$. |
-| **Cor. 8, Cor. 10 / Def. 11, Thm. 12, Thm. 14** | `OddPartTwoPowFact.thm14_explicit_K` | `OddPartTwoPowFact.Section2` | Explicit $z, w \in \mathbb{Z}_2$ realizing $\operatorname{od}(2^e!) \pmod{2^{e+1}}$ ($e \ge 2$), $((2^e-1)!! - 1)/2^e \pmod{2^{e-1}}$ ($e \ge 3$), $(\operatorname{od}(2^e!) - \operatorname{od}(2^{e-1}!))/2^e \equiv zw \pmod{2^{e-1}}$ ($e \ge 3$), and $K = -zw$. |
+| **Theorem 1** (OEIS A359349, conj. 1) | `OddPartTwoPowFact.thm1_unstable_stable` | `OddPartTwoPowFact.Section2` | Exists $K \in \mathbb{Z}_2$ such that $\mathrm{uns}(e, d) + K \equiv \mathrm{stab}(e+1, d) \pmod{2^d}$ for all $d < e$. |
+| **Proposition 3** | `OddPartTwoPowFact.prop3_oddPart_factorial_pow_two` | `OddPartTwoPowFact.Basic` | For $e \ge 1$, $\mathrm{od}(2^e!) = \prod_{m=2}^{e} h(m)^{e + 1 - m}$. |
+| **Theorem 4** (OEIS A359349, conj. 2) | `OddPartTwoPowFact.thm4_blockOddProd_mod_pow_two` | `OddPartTwoPowFact.Theorem4` | For $4 \le m$ and $m - 1 \le B \le 3m - 7$ with $d = (B + 4 - m)/2$, $h(m) \equiv \mathrm{odpr}(2^{m-1}+1, 2^{m-1}+2^d-1)^{2^{m-1-d}} \pmod{2^B}$. |
+| **Cor. 8, Cor. 10 / Def. 11, Thm. 12, Thm. 14** | `OddPartTwoPowFact.thm14_explicit_K` | `OddPartTwoPowFact.Section2` | Explicit $z, w \in \mathbb{Z}_2$ realizing $\mathrm{od}(2^e!) \pmod{2^{e+1}}$ ($e \ge 2$), $((2^e-1)!! - 1)/2^e \pmod{2^{e-1}}$ ($e \ge 3$), $(\mathrm{od}(2^e!) - \mathrm{od}(2^{e-1}!))/2^e \equiv zw \pmod{2^{e-1}}$ ($e \ge 3$), and $K = -zw$. |
 | **Theorem 16** | `OddPartTwoPowFact.thm16_shifted_oddProd_mod` | `OddPartTwoPowFact.Section3` | For $e \ge 2$ and $A \in \mathbb{Z}$, $\prod_{i \in S_e} (A \cdot 2^e + i) \equiv \prod_{i \in S_e} i \pmod{2^{3e-1}}$. |
 | **Corollary 17** | `OddPartTwoPowFact.cor17_shifted_oddProd_pow_mod` | `OddPartTwoPowFact.Section3` | For $e \ge 2$, $j \ge 0$, and $A, B \in \mathbb{Z}$, $\prod_{i \in S_e} (A \cdot 2^e + i)^{2^j} \equiv \prod_{i \in S_e} (B \cdot 2^e + i)^{2^j} \pmod{2^{3e-1+j}}$. |
 
