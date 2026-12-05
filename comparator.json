@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddPartTwoPowFact.thm1_unstable_stable",
+    "OddPartTwoPowFact.prop3_oddPart_factorial_pow_two",
+    "OddPartTwoPowFact.thm4_blockOddProd_mod_pow_two",
+    "OddPartTwoPowFact.thm14_explicit_K",
+    "OddPartTwoPowFact.thm16_shifted_oddProd_mod",
+    "OddPartTwoPowFact.cor17_shifted_oddProd_pow_mod"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

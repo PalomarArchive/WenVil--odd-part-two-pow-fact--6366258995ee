@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Some 2-adic Integers Related to the Odd Part of 2^e!"
+  description: >-
+    Lean 4 formalization of Donald M. Davis's paper "Some 2-adic Integers Related
+    to the Odd Part of 2^e!" (Journal of Integer Sequences, Vol. 29, 2026,
+    Article 26.3.1; arXiv:2510.22078), resolving both conjectures from OEIS
+    sequence A359349 along with their 2-adic and modular congruence generalizations.
+  authors:
+    - "WenVil"
+  license: "MIT"
+  responsible_maintainers:
+    - "WenVil"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11B50"
+    - "11E95"
+    - "11A15"
+
+sources:
+  - title: "Some 2-adic Integers Related to the Odd Part of 2^e!"
+    authors:
+      - "Donald M. Davis"
+    id: "https://arxiv.org/abs/2510.22078"
+    type: "paper"
+    location: "https://cs.uwaterloo.ca/journals/JIS/VOL29/Davis/davis9.pdf"
+    relationship: "formalizes"
+    note: >-
+      Journal of Integer Sequences, Vol. 29 (2026), Article 26.3.1 (published May 15, 2026;
+      preprint arXiv:2510.22078). Theorem and definition numbering in Challenge.lean follows
+      the published JIS Vol. 29 version (davis9.pdf).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "OEIS Sequence A359349"
+    contributors:
+      - name: "Donald M. Davis"
+        role: "problem-proposer"
+      - name: "Jon E. Schoenfield"
+        role: "problem-proposer"
+    id: "https://oeis.org/A359349"
+    type: "web discussion"
+    location: "https://oeis.org/A359349"
+    relationship: "background"
+    note: "Source of the two original 2-adic conjectures on odd parts of 2^e!."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete formalization (zero sorry in Solution.lean and all OddPartTwoPowFact library
+    modules): OddPartTwoPowFact/Basic.lean, Section2.lean, Section3.lean, and Theorem4.lean
+    jointly prove all six advertised results (Theorem 1, Proposition 3, Theorem 4,
+    Theorem 14 bundling Corollary 8 / Corollary 10 / Definition 11 / Theorem 12,
+    Theorem 16, and Corollary 17), matching the Challenge.lean statement signatures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-hydrogen-xhigh"
+      framework: "Antigravity"
+      tool_setup: >-
+        Human-directed AI-assisted formalization using Antigravity with local Lean 4
+        (leanprover/lean4:v4.36.0) and Mathlib prebuilt cache (lake exe cache get),
+        iterative lake build compiler feedback loop, Python 3 numerical sanity and
+        v0.4 schema validation scripts, #print axioms verification, and Ubuntu GitHub
+        Actions CI running lake comparator with bundled NanoDa and con-ron kernels.
+      cost:
+        wall_time: "~1.5 hours for Phases 1–2B local verification, plus Phase 3 CI setup"
+        spend_usd: "not tracked"
+        hardware: "local machine and GitHub-hosted ubuntu-latest CI"
+      prompting_notes: >-
+        Human-directed three-stage architecture: Phase 1 authored and human-reviewed
+        Challenge.lean statement interfaces before any proofs; Phase 2A (Basic.lean,
+        Section2.lean) and Phase 2B (Section3.lean, Theorem4.lean) ran in a local
+        Lean 4.36.0 compiler feedback loop keeping modular arithmetic division-free over
+        Nat/Int/ZMod (2^k) via Finset.erase and Finset.powersetCard with zero sorry;
+        Phase 3 covers repository cleanup, README.md, metadata/axiom audits, and Ubuntu
+        CI lake comparator verification.
+  spend_usd: "not tracked"
+  notes: >-
+    Human-directed three-stage formalization authored and maintained by WenVil:
+    (1) Phase 1 statement design and manual review of Challenge.lean;
+    (2) Phase 2A/2B zero-sorry proof development across Basic.lean, Section2.lean,
+    Section3.lean, and Theorem4.lean by the Antigravity coding agent
+    (gemini-4-hydrogen-xhigh) in a local Lean 4.36.0 compiler feedback loop;
+    (3) human audit alongside full lake build, #print axioms, v0.4 metadata schema,
+    and Ubuntu GitHub Actions lake comparator verification.
+
+fidelity:
+  divergences: >-
+    (1) Defines uns(e, d) and stab(k, d) arithmetically via (m / 2^k) % 2^d rather than
+    reversing backward binary expansion (BBE) strings.
+    (2) Sharpens Theorem 4 from "2 <= m - 1" to "4 <= m", because (m, B) = (3, 2) satisfies
+    2 <= m - 1 <= B <= 3m - 7 and gives d = 2 + floor((2 - 3)/2) = 1, where h(3) = 35 = 3
+    (mod 4) disagrees with 5^2 = 25 = 1 (mod 4); for 4 <= m and m - 1 <= B, (B + 4 - m) / 2
+    in Nat agrees exactly with 2 + floor((B - m)/2).
+    (3) States Corollary 8's z-congruence as z = od(2^e!) (mod 2^(e+1)) for e >= 2 (avoiding
+    the e = 2 exception od(2^1!) = 1 != 3 = z (mod 4) in the paper's "for all e" phrasing),
+    and states Corollary 10 / Definition 11 / Theorem 12 for e >= 3 where 2^e divides
+    (2^e - 1)!! - 1.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "WenVil"
+  notes: >-
+    Full lake build, axiom audit (only propext, Classical.choice, Quot.sound across all six
+    advertised theorems), and formalization.yaml schema v0.4 validation passed locally.
+
+alignment:
+  namespace: "OddPartTwoPowFact"
+  statements:
+    - source: "Theorem 1"
+      lean: "OddPartTwoPowFact.thm1_unstable_stable"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via OddPartTwoPowFact.Section2 using PadicInt.toZModPow d K over Z_[2]."
+    - source: "Proposition 3"
+      lean: "OddPartTwoPowFact.prop3_oddPart_factorial_pow_two"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via OddPartTwoPowFact.Basic using Finset.prod_bij over Finset.Ioc."
+    - source: "Theorem 4"
+      lean: "OddPartTwoPowFact.thm4_blockOddProd_mod_pow_two"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via OddPartTwoPowFact.Theorem4 (sharpens lower bound to 4 <= m)."
+    - source: "Corollary 8, Corollary 10, Definition 11, Theorem 12, Theorem 14"
+      lean: "OddPartTwoPowFact.thm14_explicit_K"
+      module: "Solution"
+      status: "proved"
+      note: "Jointly proves explicit z, w in Z_[2], step-difference formula, divisibility bounds, and K = -zw."
+    - source: "Theorem 16"
+      lean: "OddPartTwoPowFact.thm16_shifted_oddProd_mod"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via OddPartTwoPowFact.Section3 using division-free sigmaHat1 and sigmaHat2 congruences."
+    - source: "Corollary 17"
+      lean: "OddPartTwoPowFact.cor17_shifted_oddProd_pow_mod"
+      module: "Solution"
+      status: "proved"
+      note: "Proved via OddPartTwoPowFact.Section3 by 2-adic lifting-the-exponent squaring induction."
+
+acknowledgements: >-
+  Donald M. Davis for the source paper; Lean 4 and Mathlib contributors; Palomar Registry
+  maintainers for the Challenge/Solution verification framework.
